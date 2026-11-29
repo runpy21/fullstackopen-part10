@@ -1,7 +1,7 @@
 import { useFormik } from 'formik'
 import Text from './Text'
 import { View, TextInput, Pressable, StyleSheet } from 'react-native'
-import theme from '../theme'
+import theme from '../../theme'
 import * as yup from 'yup'
 
 const initialValues = {

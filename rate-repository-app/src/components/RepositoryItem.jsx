@@ -1,5 +1,5 @@
 import { Image, StyleSheet, View } from 'react-native'
-import theme from '../theme'
+import theme from '../../theme'
 import RepositoryStats from './RepositoryStats'
 import Text from './Text'
 
