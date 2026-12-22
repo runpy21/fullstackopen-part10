@@ -1,8 +1,11 @@
-import { View, StyleSheet, ScrollView, Platform } from 'react-native'
+import { View, StyleSheet, ScrollView, Platform, Pressable } from 'react-native'
 import Constants from 'expo-constants'
 import theme from '../../theme'
 import Text from './Text'
 import { Link } from 'react-router-native'
+import { useApolloClient, useQuery } from '@apollo/client/react'
+import { GET_CURRENT_USER } from '../graphql/queries'
+import useAuthStorage from '../hooks/useAuthStorage'
 
 const styles = StyleSheet.create({
   container: {
@@ -13,6 +16,18 @@ const styles = StyleSheet.create({
 })
 
 const AppBar = () => {
+  const authStorage = useAuthStorage()
+  const apolloClient = useApolloClient()
+
+  const { data } = useQuery(GET_CURRENT_USER, { fetchPolicy: 'cache-and-network' })
+
+  const currentUser = data?.me
+
+  const handleSignOut = async () => {
+    await authStorage.removeAccessToken()
+    await apolloClient.resetStore()
+  }
+
   return (
     <View style={styles.container}>
       <ScrollView horizontal>
@@ -21,11 +36,19 @@ const AppBar = () => {
             Repositories
           </Text>
         </Link>
-        <Link to="/sign-in">
-          <Text style={styles.text} fontSize="subheading" fontWeight="bold">
-            Sign in
-          </Text>
-        </Link>
+        {currentUser ? (
+          <Pressable onPress={handleSignOut}>
+            <Text style={styles.text} fontSize="subheading" fontWeight="bold">
+              Sign out
+            </Text>
+          </Pressable>
+        ) : (
+          <Link to="/sign-in">
+            <Text style={styles.text} fontSize="subheading" fontWeight="bold">
+              Sign in
+            </Text>
+          </Link>
+        )}
       </ScrollView>
     </View>
   )
