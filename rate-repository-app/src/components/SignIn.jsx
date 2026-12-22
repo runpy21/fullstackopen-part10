@@ -3,6 +3,7 @@ import Text from './Text'
 import { View, TextInput, Pressable, StyleSheet } from 'react-native'
 import theme from '../../theme'
 import * as yup from 'yup'
+import useSignIn from '../hooks/useSignIn'
 
 const initialValues = {
   username: '',
@@ -40,8 +41,16 @@ const styles = StyleSheet.create({
 })
 
 const SignIn = () => {
-  const onSubmit = (values) => {
-    console.log(values)
+  const [signIn] = useSignIn()
+
+  const onSubmit = async (values) => {
+    const { username, password } = values
+    try {
+      const { data } = await signIn({ username, password })
+      console.log('Sign in successful:', data)
+    } catch (error) {
+      console.error('Sign in failed:', error)
+    }
   }
 
   const formik = useFormik({ initialValues, validationSchema, onSubmit })
