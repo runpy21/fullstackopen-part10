@@ -45,8 +45,6 @@ describe('RepositoryList', () => {
 
       await render(<RepositoryListContainer repositories={repositories} />)
 
-      screen.debug()
-
       const repositoryItems = screen.getAllByTestId('repositoryItem')
 
       expect(repositoryItems).toHaveLength(2)
