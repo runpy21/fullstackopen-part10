@@ -1,7 +1,8 @@
-import { Image, StyleSheet, View } from 'react-native'
+import { Image, Pressable, StyleSheet, View } from 'react-native'
 import theme from '../../theme'
 import RepositoryStats from './RepositoryStats'
 import Text from './Text'
+import * as Linking from 'expo-linking'
 
 const styles = StyleSheet.create({
   container: {
@@ -29,9 +30,16 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 4,
   },
+  button: {
+    backgroundColor: theme.colors.primary,
+    paddingVertical: 12,
+    borderRadius: 4,
+    alignItems: 'center',
+    marginTop: 15,
+  },
 })
 
-const RepositoryItem = ({ item }) => {
+const RepositoryItem = ({ item, showGIthubButton = false }) => {
   return (
     <View testID="repositoryItem" style={styles.container}>
       <View style={styles.repositoryInfo}>
@@ -51,6 +59,13 @@ const RepositoryItem = ({ item }) => {
         reviewCount={item.reviewCount}
         ratingAverage={item.ratingAverage}
       />
+      {showGIthubButton && item.url && (
+        <Pressable style={styles.button} onPress={() => Linking.openURL(item.url)}>
+          <Text fontWeight="bold" fontSize="subheading" style={{ color: '#ffffff' }}>
+            Open in GitHub
+          </Text>
+        </Pressable>
+      )}
     </View>
   )
 }

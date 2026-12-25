@@ -27,3 +27,19 @@ export const GET_CURRENT_USER = gql`
     }
   }
 `
+export const GET_REPOSITORY_BY_ID = gql`
+  query GetRepositoryById($id: ID!) {
+    repository(id: $id) {
+      id
+      fullName
+      url
+      ownerAvatarUrl
+      description
+      language
+      stargazersCount
+      forksCount
+      reviewCount
+      ratingAverage
+    }
+  }
+`
