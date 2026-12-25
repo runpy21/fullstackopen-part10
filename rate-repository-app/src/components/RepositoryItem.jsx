@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   },
 })
 
-const RepositoryItem = ({ item, showGIthubButton = false }) => {
+const RepositoryItem = ({ item, showGithubButton = false }) => {
   return (
     <View testID="repositoryItem" style={styles.container}>
       <View style={styles.repositoryInfo}>
@@ -59,7 +59,7 @@ const RepositoryItem = ({ item, showGIthubButton = false }) => {
         reviewCount={item.reviewCount}
         ratingAverage={item.ratingAverage}
       />
-      {showGIthubButton && item.url && (
+      {showGithubButton && item.url && (
         <Pressable style={styles.button} onPress={() => Linking.openURL(item.url)}>
           <Text fontWeight="bold" fontSize="subheading" style={{ color: '#ffffff' }}>
             Open in GitHub
