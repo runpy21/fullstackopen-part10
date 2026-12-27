@@ -1,10 +1,11 @@
 import { useFormik } from 'formik'
 import Text from './Text'
-import { View, TextInput, Pressable, StyleSheet } from 'react-native'
+import { View, TextInput, Pressable } from 'react-native'
 import theme from '../../theme'
 import * as yup from 'yup'
 import useSignIn from '../hooks/useSignIn'
 import { useNavigate } from 'react-router-native'
+import { styles } from './formStyles'
 
 const initialValues = {
   username: '',
@@ -14,31 +15,6 @@ const initialValues = {
 const validationSchema = yup.object().shape({
   username: yup.string().required('Username is required'),
   password: yup.string().required('Password is required'),
-})
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#ffffff',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-  },
-  button: {
-    backgroundColor: theme.colors.primary,
-    padding: 12,
-    alignItems: 'center',
-    borderRadius: 6,
-  },
-  buttonText: {
-    color: '#ffffff',
-  },
-  input: {
-    fontSize: 14,
-    borderWidth: 1,
-    borderColor: '#000000',
-    borderRadius: 6,
-    marginBottom: 14,
-    padding: 10,
-  },
 })
 
 export const SignInContainer = ({ onSubmit }) => {

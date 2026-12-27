@@ -9,7 +9,10 @@ import ItemSeparator from './ItemSeparator'
 
 const SingleRepositoryItem = () => {
   const { id } = useParams()
-  const { data, loading, error } = useQuery(GET_REPOSITORY_BY_ID, { variables: { id } })
+  const { data, loading, error } = useQuery(GET_REPOSITORY_BY_ID, {
+    variables: { id },
+    fetchPolicy: 'cache-and-network',
+  })
 
   if (loading) {
     return <Text>Loading...</Text>

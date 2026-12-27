@@ -36,6 +36,13 @@ const AppBar = () => {
             Repositories
           </Text>
         </Link>
+        {currentUser && (
+          <Link to="review">
+            <Text style={styles.text} fontSize="subheading" fontWeight="bold">
+              Create a review
+            </Text>
+          </Link>
+        )}
         {currentUser ? (
           <Pressable onPress={handleSignOut}>
             <Text style={styles.text} fontSize="subheading" fontWeight="bold">

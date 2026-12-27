@@ -5,6 +5,7 @@ import theme from '../../theme'
 import { Navigate, Route, Routes } from 'react-router-native'
 import SignIn from './SignIn'
 import SingleRepositoryItem from './SingleRepositoryItem'
+import CreateReview from './CreateReview'
 
 const styles = StyleSheet.create({
   container: {
@@ -21,6 +22,7 @@ const Main = () => {
         <Route path="/" element={<RepositoryList />} />
         <Route path="/repository/:id" element={<SingleRepositoryItem />} />
         <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/review" element={<CreateReview />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </View>
