@@ -56,6 +56,13 @@ const AppBar = () => {
             </Text>
           </Link>
         )}
+        {!currentUser && (
+          <Link to="/sign-up">
+            <Text style={styles.text} fontSize="subheading" fontWeight="bold">
+              Sign up
+            </Text>
+          </Link>
+        )}
       </ScrollView>
     </View>
   )

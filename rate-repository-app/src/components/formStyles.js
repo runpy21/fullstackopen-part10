@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import theme from '../../theme'
 
-export const styles = StyleSheet.create({
+export const formStyles = StyleSheet.create({
   container: {
     backgroundColor: '#ffffff',
     paddingHorizontal: 16,

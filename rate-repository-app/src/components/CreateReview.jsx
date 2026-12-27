@@ -1,6 +1,6 @@
 import { Pressable, TextInput, View } from 'react-native'
 import Text from './Text'
-import { styles } from './formStyles'
+import { formStyles } from './formStyles'
 import * as yup from 'yup'
 import { useFormik } from 'formik'
 import theme from '../../theme'
@@ -15,7 +15,7 @@ const initialValues = {
   review: '',
 }
 
-const validationSchema = yup.object().shape({
+const CreateReviewSchema = yup.object().shape({
   ownerName: yup.string().required(`Repository owner's username is required`),
   repositoryName: yup.string().required(`Repository's name is required`),
   rating: yup
@@ -53,18 +53,18 @@ const CreateReview = () => {
 
   const formik = useFormik({
     initialValues,
-    validationSchema,
+    validationSchema: CreateReviewSchema,
     onSubmit,
   })
 
   return (
-    <View style={styles.container}>
+    <View style={formStyles.container}>
       {formik.touched.ownerName && formik.errors.ownerName && (
         <Text style={{ color: theme.colors.error }}>{formik.errors.ownerName}</Text>
       )}
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Repository owner name"
         value={formik.values.ownerName}
         onChangeText={formik.handleChange('ownerName')}
@@ -76,7 +76,7 @@ const CreateReview = () => {
       )}
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Repository name"
         value={formik.values.repositoryName}
         onChangeText={formik.handleChange('repositoryName')}
@@ -88,7 +88,7 @@ const CreateReview = () => {
       )}
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Rating between 0 and 100"
         value={formik.values.rating}
         onChangeText={formik.handleChange('rating')}
@@ -97,7 +97,7 @@ const CreateReview = () => {
       />
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Review"
         value={formik.values.review}
         onChangeText={formik.handleChange('review')}
@@ -105,8 +105,8 @@ const CreateReview = () => {
         multiline
       />
 
-      <Pressable onPress={formik.handleSubmit} style={styles.button}>
-        <Text fontWeight="bold" fontSize="subheading" style={styles.buttonText}>
+      <Pressable onPress={formik.handleSubmit} style={formStyles.button}>
+        <Text fontWeight="bold" fontSize="subheading" style={formStyles.buttonText}>
           Create a review
         </Text>
       </Pressable>

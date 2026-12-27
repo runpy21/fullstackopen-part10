@@ -5,14 +5,14 @@ import theme from '../../theme'
 import * as yup from 'yup'
 import useSignIn from '../hooks/useSignIn'
 import { useNavigate } from 'react-router-native'
-import { styles } from './formStyles'
+import { formStyles } from './formStyles'
 
 const initialValues = {
   username: '',
   password: '',
 }
 
-const validationSchema = yup.object().shape({
+const SigninSchema = yup.object().shape({
   username: yup.string().required('Username is required'),
   password: yup.string().required('Password is required'),
 })
@@ -20,18 +20,18 @@ const validationSchema = yup.object().shape({
 export const SignInContainer = ({ onSubmit }) => {
   const formik = useFormik({
     initialValues,
-    validationSchema,
+    validationSchema: SigninSchema,
     onSubmit,
   })
 
   return (
-    <View style={styles.container}>
+    <View style={formStyles.container}>
       {formik.touched.username && formik.errors.username && (
         <Text style={{ color: theme.colors.error }}>{formik.errors.username}</Text>
       )}
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Username"
         value={formik.values.username}
         onChangeText={formik.handleChange('username')}
@@ -43,7 +43,7 @@ export const SignInContainer = ({ onSubmit }) => {
       )}
 
       <TextInput
-        style={styles.input}
+        style={formStyles.input}
         placeholder="Password"
         value={formik.values.password}
         onChangeText={formik.handleChange('password')}
@@ -51,8 +51,8 @@ export const SignInContainer = ({ onSubmit }) => {
         secureTextEntry
       />
 
-      <Pressable onPress={formik.handleSubmit} style={styles.button}>
-        <Text fontWeight="bold" fontSize="subheading" style={styles.buttonText}>
+      <Pressable onPress={formik.handleSubmit} style={formStyles.button}>
+        <Text fontWeight="bold" fontSize="subheading" style={formStyles.buttonText}>
           Sign in
         </Text>
       </Pressable>
