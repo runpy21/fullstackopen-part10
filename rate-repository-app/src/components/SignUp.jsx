@@ -1,5 +1,5 @@
 import { Pressable, TextInput, View } from 'react-native'
-import { formStyles } from './formStyles'
+import { containerStyles } from './containerStyles'
 import Text from './Text'
 import { useFormik } from 'formik'
 import * as yup from 'yup'
@@ -41,13 +41,13 @@ const SignUp = () => {
   }
   const formik = useFormik({ initialValues, validationSchema: SignupSchema, onSubmit })
   return (
-    <View style={formStyles.container}>
+    <View style={containerStyles.container}>
       {formik.status && <Text style={{ color: theme.colors.error }}>{formik.status}</Text>}
       {formik.touched.username && formik.errors.username && (
         <Text style={{ color: theme.colors.error }}>{formik.errors.username}</Text>
       )}
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Username"
         value={formik.values.username}
         onChangeText={formik.handleChange('username')}
@@ -58,7 +58,7 @@ const SignUp = () => {
       )}
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Password"
         value={formik.values.password}
         onChangeText={formik.handleChange('password')}
@@ -70,7 +70,7 @@ const SignUp = () => {
       )}
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Password confirmation"
         value={formik.values.passwordConfirm}
         onChangeText={formik.handleChange('passwordConfirm')}
@@ -78,8 +78,8 @@ const SignUp = () => {
         secureTextEntry
       />
 
-      <Pressable onPress={formik.handleSubmit} style={formStyles.button}>
-        <Text fontWeight="bold" fontSize="subheading" style={formStyles.buttonText}>
+      <Pressable onPress={formik.handleSubmit} style={containerStyles.button}>
+        <Text fontWeight="bold" fontSize="subheading" style={containerStyles.buttonText}>
           Sign up
         </Text>
       </Pressable>

@@ -34,17 +34,19 @@ const styles = StyleSheet.create({
   },
 })
 
-const ReviewItem = ({ review }) => {
+const ReviewItem = ({ review, showRepository = false }) => {
   return (
     <View style={styles.container}>
       <View style={styles.ratingContainer}>
         <Text style={styles.ratingElement}>{review.rating}</Text>
       </View>
+
       <View style={styles.reviewContainer}>
-        <Text fontWeight={'bold'} fontSize={'subheading'}>
-          {review.user.username}
+        <Text fontWeight="bold" fontSize="subheading">
+          {showRepository ? review.repository.fullName : review.user.username}
         </Text>
-        <Text>{format(review.createdAt, 'dd MMM yyyy')}</Text>
+
+        <Text>{format(new Date(review.createdAt), 'dd MMM yyyy')}</Text>
         <Text>{review.text}</Text>
       </View>
     </View>

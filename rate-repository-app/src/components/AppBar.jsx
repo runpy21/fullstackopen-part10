@@ -37,9 +37,16 @@ const AppBar = () => {
           </Text>
         </Link>
         {currentUser && (
-          <Link to="review">
+          <Link to="createReview">
             <Text style={styles.text} fontSize="subheading" fontWeight="bold">
               Create a review
+            </Text>
+          </Link>
+        )}
+        {currentUser && (
+          <Link to="myReviews">
+            <Text style={styles.text} fontSize="subheading" fontWeight="bold">
+              My reviews
             </Text>
           </Link>
         )}
@@ -50,14 +57,14 @@ const AppBar = () => {
             </Text>
           </Pressable>
         ) : (
-          <Link to="/sign-in">
+          <Link to="signIn">
             <Text style={styles.text} fontSize="subheading" fontWeight="bold">
               Sign in
             </Text>
           </Link>
         )}
         {!currentUser && (
-          <Link to="/sign-up">
+          <Link to="signUp">
             <Text style={styles.text} fontSize="subheading" fontWeight="bold">
               Sign up
             </Text>

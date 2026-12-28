@@ -1,6 +1,6 @@
 import { Pressable, TextInput, View } from 'react-native'
 import Text from './Text'
-import { formStyles } from './formStyles'
+import { containerStyles } from './containerStyles'
 import * as yup from 'yup'
 import { useFormik } from 'formik'
 import theme from '../../theme'
@@ -58,13 +58,13 @@ const CreateReview = () => {
   })
 
   return (
-    <View style={formStyles.container}>
+    <View style={containerStyles.container}>
       {formik.touched.ownerName && formik.errors.ownerName && (
         <Text style={{ color: theme.colors.error }}>{formik.errors.ownerName}</Text>
       )}
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Repository owner name"
         value={formik.values.ownerName}
         onChangeText={formik.handleChange('ownerName')}
@@ -76,7 +76,7 @@ const CreateReview = () => {
       )}
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Repository name"
         value={formik.values.repositoryName}
         onChangeText={formik.handleChange('repositoryName')}
@@ -88,7 +88,7 @@ const CreateReview = () => {
       )}
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Rating between 0 and 100"
         value={formik.values.rating}
         onChangeText={formik.handleChange('rating')}
@@ -97,7 +97,7 @@ const CreateReview = () => {
       />
 
       <TextInput
-        style={formStyles.input}
+        style={containerStyles.input}
         placeholder="Review"
         value={formik.values.review}
         onChangeText={formik.handleChange('review')}
@@ -105,8 +105,8 @@ const CreateReview = () => {
         multiline
       />
 
-      <Pressable onPress={formik.handleSubmit} style={formStyles.button}>
-        <Text fontWeight="bold" fontSize="subheading" style={formStyles.buttonText}>
+      <Pressable onPress={formik.handleSubmit} style={containerStyles.button}>
+        <Text fontWeight="bold" fontSize="subheading" style={containerStyles.buttonText}>
           Create a review
         </Text>
       </Pressable>
