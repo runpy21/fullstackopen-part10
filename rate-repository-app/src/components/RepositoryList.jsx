@@ -1,11 +1,13 @@
-import { FlatList, View, Pressable } from 'react-native'
+import { FlatList, Pressable, View } from 'react-native'
 import RepositoryItem from './RepositoryItem'
-
 import useRepositories from '../hooks/useRepositories'
 import { useNavigate } from 'react-router-native'
 import ItemSeparator from './ItemSeparator'
 import { useState } from 'react'
 import { Picker } from '@react-native-picker/picker'
+import { useDebounce } from 'use-debounce'
+import { Searchbar } from 'react-native-paper'
+import theme from '../../theme'
 
 const sortingOptions = {
   latest: {
@@ -22,44 +24,68 @@ const sortingOptions = {
   },
 }
 
-export const RepositoryListContainer = ({ repositories, selectedSort, setSelectedSort }) => {
+export const RepositoryListContainer = ({
+  repositories,
+  selectedSort,
+  setSelectedSort,
+  setSearchKeyword,
+  searchKeyword,
+}) => {
   const navigate = useNavigate()
 
   const repositoryNodes = repositories ? repositories.edges.map((edge) => edge.node) : []
 
   return (
-    <>
-      <Picker
-        selectedValue={selectedSort}
-        onValueChange={(itemValue) => setSelectedSort(itemValue)}
-      >
-        <Picker.Item label="Latest repositories" value="latest" />
-        <Picker.Item label="Highest rated repositories" value="highest" />
-        <Picker.Item label="Lowest rated repositories" value="lowest" />
-      </Picker>
-      <FlatList
-        data={repositoryNodes}
-        ItemSeparatorComponent={ItemSeparator}
-        renderItem={({ item }) => (
-          <Pressable onPress={() => navigate(`/repository/${item.id}`)}>
-            <RepositoryItem item={item} />
-          </Pressable>
-        )}
-        keyExtractor={(item) => item.id}
-      />
-    </>
+    <FlatList
+      ListHeaderComponent={
+        <View>
+          <Searchbar
+            style={{ margin: 20, backgroundColor: theme.colors.backgroundSecondary }}
+            placeholder="Search repositories..."
+            onChangeText={setSearchKeyword}
+            value={searchKeyword}
+          />
+
+          <Picker
+            style={{ marginHorizontal: 20, marginBottom: 20 }}
+            selectedValue={selectedSort}
+            onValueChange={(itemValue) => setSelectedSort(itemValue)}
+          >
+            <Picker.Item label="Latest repositories" value="latest" />
+            <Picker.Item label="Highest rated repositories" value="highest" />
+            <Picker.Item label="Lowest rated repositories" value="lowest" />
+          </Picker>
+        </View>
+      }
+      data={repositoryNodes}
+      ItemSeparatorComponent={ItemSeparator}
+      renderItem={({ item }) => (
+        <Pressable onPress={() => navigate(`/repository/${item.id}`)}>
+          <RepositoryItem item={item} />
+        </Pressable>
+      )}
+      keyExtractor={(item) => item.id}
+    />
   )
 }
 
 const RepositoryList = () => {
   const [selectedSort, setSelectedSort] = useState('latest')
-  const { repositories } = useRepositories(sortingOptions[selectedSort])
+  const [searchKeyword, setSearchKeyword] = useState('')
+  const [debouncedSearchKeyword] = useDebounce(searchKeyword, 500)
+
+  const { repositories } = useRepositories({
+    ...sortingOptions[selectedSort],
+    searchKeyword: debouncedSearchKeyword,
+  })
 
   return (
     <RepositoryListContainer
       repositories={repositories}
       selectedSort={selectedSort}
       setSelectedSort={setSelectedSort}
+      setSearchKeyword={setSearchKeyword}
+      searchKeyword={searchKeyword}
     />
   )
 }
