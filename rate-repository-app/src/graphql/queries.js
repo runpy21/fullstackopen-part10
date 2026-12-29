@@ -5,11 +5,15 @@ export const GET_REPOSITORIES = gql`
     $orderBy: AllRepositoriesOrderBy
     $orderDirection: OrderDirection
     $searchKeyword: String
+    $first: Int
+    $after: String
   ) {
     repositories(
       orderBy: $orderBy
       orderDirection: $orderDirection
       searchKeyword: $searchKeyword
+      first: $first
+      after: $after
     ) {
       edges {
         node {
@@ -23,6 +27,10 @@ export const GET_REPOSITORIES = gql`
           reviewCount
           ratingAverage
         }
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
       }
     }
   }
@@ -54,7 +62,7 @@ export const GET_CURRENT_USER = gql`
   }
 `
 export const GET_REPOSITORY_BY_ID = gql`
-  query GetRepositoryById($id: ID!) {
+  query GetRepositoryById($id: ID!, $first: Int, $after: String) {
     repository(id: $id) {
       id
       fullName
@@ -66,8 +74,9 @@ export const GET_REPOSITORY_BY_ID = gql`
       forksCount
       reviewCount
       ratingAverage
-      reviews {
+      reviews(first: $first, after: $after) {
         edges {
+          cursor
           node {
             id
             text
@@ -78,6 +87,11 @@ export const GET_REPOSITORY_BY_ID = gql`
               username
             }
           }
+        }
+        pageInfo {
+          endCursor
+          startCursor
+          hasNextPage
         }
       }
     }
