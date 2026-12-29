@@ -1,4 +1,4 @@
-import { Alert, FlatList, View } from 'react-native'
+import { Alert, FlatList } from 'react-native'
 import ReviewItem from './ReviewItem'
 import { useMutation, useQuery } from '@apollo/client/react'
 import { GET_CURRENT_USER } from '../graphql/queries'
