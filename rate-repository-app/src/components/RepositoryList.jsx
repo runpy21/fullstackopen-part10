@@ -13,14 +13,17 @@ const sortingOptions = {
   latest: {
     orderBy: 'CREATED_AT',
     orderDirection: 'DESC',
+    label: 'Latest repositories',
   },
   highest: {
     orderBy: 'RATING_AVERAGE',
     orderDirection: 'DESC',
+    label: 'Highest rated repositories',
   },
   lowest: {
     orderBy: 'RATING_AVERAGE',
     orderDirection: 'ASC',
+    label: 'Lowest rated repositories',
   },
 }
 
@@ -50,11 +53,11 @@ export const RepositoryListContainer = ({
           <Picker
             style={{ marginHorizontal: 20, marginBottom: 20 }}
             selectedValue={selectedSort}
-            onValueChange={(itemValue) => setSelectedSort(itemValue)}
+            onValueChange={setSelectedSort}
           >
-            <Picker.Item label="Latest repositories" value="latest" />
-            <Picker.Item label="Highest rated repositories" value="highest" />
-            <Picker.Item label="Lowest rated repositories" value="lowest" />
+            {Object.entries(sortingOptions).map(([value, option]) => (
+              <Picker.Item key={value} label={option.label} value={value} />
+            ))}
           </Picker>
         </View>
       }

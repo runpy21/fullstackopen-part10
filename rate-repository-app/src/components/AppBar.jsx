@@ -6,10 +6,10 @@ import { Link } from 'react-router-native'
 import { useApolloClient, useQuery } from '@apollo/client/react'
 import { GET_CURRENT_USER } from '../graphql/queries'
 import useAuthStorage from '../hooks/useAuthStorage'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: Constants.statusBarHeight,
     backgroundColor: theme.colors.textPrimary,
   },
   text: { color: '#ffffff', paddingHorizontal: 15, paddingVertical: 20 },
@@ -29,7 +29,7 @@ const AppBar = () => {
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView horizontal>
         <Link to="/">
           <Text style={styles.text} fontSize="subheading" fontWeight="bold">
@@ -71,7 +71,7 @@ const AppBar = () => {
           </Link>
         )}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   )
 }
 
