@@ -24,6 +24,17 @@
     },
     "web": {
       "favicon": "./src/assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ff5b93a3-7508-442b-ac66-14659d7606d0"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ff5b93a3-7508-442b-ac66-14659d7606d0"
     }
   }
 }
