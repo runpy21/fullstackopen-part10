@@ -6,4 +6,4 @@ A mobile application for rating GitHub repositories. Users can browse GitHub-sty
 
 You can try the app on your phone by scanning the following QR code with Expo Go:
 
-![Expo Go QR Code](./assets/qr-code.png)
+![Expo Go QR Code](./rate-repository-app/src/assets/qr-code.png)
