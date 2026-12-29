@@ -35,6 +35,9 @@
     },
     "updates": {
       "url": "https://u.expo.dev/ff5b93a3-7508-442b-ac66-14659d7606d0"
-    }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
   }
 }
